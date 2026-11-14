@@ -1,0 +1,83 @@
+/*Genere par Claude */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
+ 
+/* Page du livre : papier crème, reliure à gauche, ombre */
+.livre-or {
+  max-width: 760px;
+  margin: 6.5rem auto 3rem;           /* 6.5rem en haut : le menu est fixé en haut de la page */
+  padding: 2.5rem 2.5rem 2rem 3.5rem;
+  background-color: #fbf6e9;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, #e4d9bd 32px);
+  border: 1px solid #d8c9a3;
+  border-left: 14px solid #7a4a2b;    /* reliure */
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 10px 30px rgba(60, 35, 15, .25), inset 6px 0 12px -6px rgba(0, 0, 0, .25);
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  color: #3b2a1a;
+}
+ 
+.livre-or-titre {
+  text-align: center;
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-weight: 700;
+  font-size: 3rem;
+  color: #7a4a2b;
+  margin-bottom: 1.5rem;
+}
+ 
+.livre-or-titre::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 3px;
+  margin: .4rem auto 0;
+  background: #c8a165;
+  border-radius: 2px;
+}
+ 
+/* Un commentaire = un petit mot sur la page */
+.mot {
+  position: relative;
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.2rem 1rem 2.6rem;
+  background: rgba(255, 255, 255, .6);
+  border-left: 4px solid #c8a165;
+  border-radius: 3px;
+  box-shadow: 1px 2px 6px rgba(60, 35, 15, .15);
+  transform: rotate(-.4deg);
+}
+ 
+.mot:nth-of-type(even) {
+  transform: rotate(.4deg);
+  border-left-color: #a8785a;
+}
+ 
+.mot::before {
+  content: "\201C";                   /* guillemet ouvrant décoratif */
+  position: absolute;
+  left: .6rem;
+  top: -.2rem;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: #c8a165;
+}
+ 
+.mot-texte {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+ 
+.mot-auteur {
+  margin: .5rem 0 0;
+  text-align: right;
+  font-size: 1.2rem;
+  color: #7a4a2b;
+}
+ 
+@media (max-width: 576px) {
+  .livre-or { padding: 1.5rem 1rem 1.2rem 1.6rem; border-left-width: 8px; }
+  .livre-or-titre { font-size: 2.4rem; }
+  .mot { padding-left: 2.2rem; }
+}

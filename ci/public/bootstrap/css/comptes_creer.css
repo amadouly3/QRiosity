@@ -1,0 +1,54 @@
+/* Carte du formulaire de création de compte */
+.form-carte {
+  max-width: 520px;
+  margin: 6rem auto 3rem;              /* 6rem en haut : laisse la place au menu fixé en haut de la page */
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(60, 35, 15, .15);
+  overflow: hidden;
+}
+
+.form-entete {
+  padding: 1.1rem 1.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, #5a3520 0%, #8a5a36 100%);
+}
+
+.form-entete h2 {
+  margin: 0;
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.4rem;
+}
+
+.form-corps { padding: 1.5rem; }
+
+.form-erreur { margin-bottom: 1rem; color: #b02a37; }
+
+.form-carte .form-label { font-weight: 700; color: #5a3520; }
+
+.form-carte .form-control:focus {
+  border-color: #c8a165;
+  box-shadow: 0 0 0 .2rem rgba(200, 161, 101, .35);
+}
+
+/* Message d'erreur de validation_show_error() : <span class="help-block"> */
+.form-carte .help-block {
+  display: block;
+  margin-top: .3rem;
+  font-size: .9rem;
+  color: #b02a37;
+}
+
+.btn-valider {
+  width: 100%;
+  padding: .7rem 1rem;
+  font-weight: 700;
+  color: #3b2a1a;
+  background: #c8a165;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.btn-valider:hover { background: #d9b57c; }

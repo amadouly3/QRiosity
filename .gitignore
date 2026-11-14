@@ -1,0 +1,14 @@
+ci/writable/cache/*
+!ci/writable/cache/index.html
+
+ci/writable/logs/*
+!ci/writable/logs/index.html
+
+ci/writable/session/*
+!ci/writable/session/index.html
+
+ci/writable/uploads/*
+!ci/writable/uploads/index.html
+
+ci/writable/debugbar/*
+!ci/writable/debugbar/.gitkeep
