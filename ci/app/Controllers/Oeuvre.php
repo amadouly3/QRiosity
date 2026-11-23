@@ -18,8 +18,12 @@ class Oeuvre extends BaseController
             . view('templates/bas');
     }
 
-        public function fiche($code)
+    public function fiche($code='')
     {
+        if (trim($code) == '')
+        {
+            return redirect()->to('oeuvre/afficher');
+        }
         $model = model(Db_model::class);
         $data['titre'] = "Fiche de l'œuvre";
         $data['config'] = $model->get_config_expo();

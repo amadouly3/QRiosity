@@ -28,5 +28,13 @@ $routes->post('livreor/ajouter', [Livreor::class, 'ajouter']);
 
 $routes->get('oeuvre/afficher', [Oeuvre::class, 'afficher']);
 $routes->get('oeuvre/(:segment)', [Oeuvre::class, 'fiche']);
+$routes->get('oeuvre', [Oeuvre::class,'fiche']); // si le code de l oeuvre est absent 
 
+$routes->get('compte/connecter', [Compte::class, 'connecter']);
+$routes->post('compte/connecter', [Compte::class, 'connecter']);
 
+$routes->get('compte/deconnecter', [Compte::class, 'deconnecter']);
+$routes->get('compte/afficher_profil', [Compte::class, 'afficher_profil']);
+
+$routes->get('compte/modifier_profil', [Compte::class, 'modifier_profil']);
+$routes->post('compte/modifier_profil', [Compte::class, 'modifier_profil']);

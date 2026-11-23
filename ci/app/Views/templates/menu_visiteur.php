@@ -6,11 +6,9 @@
         <div class="collapse navbar-collapse" id="navbarResponsive">
             <ul class="navbar-nav ms-auto my-2 my-lg-0">
                 <li class="nav-item"><a class="nav-link" href="<?php echo site_url('/');?>">Accueil</a></li>
-                <li class="nav-item"><a class="nav-link" href="<?php echo site_url('statique');?>">Page statique</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?php echo site_url('livreor/afficher');?>">Livre d'Or</a></li>
-                <li class="nav-item"><a class="nav-link" href="<?php echo site_url('compte/lister');?>">Comptes</a></li>
-                <li class="nav-item"><a class="nav-link" href="<?php echo site_url('compte/creer');?>">Creer votre Compte</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?php echo site_url('oeuvre/afficher'); ?>">Galerie</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?php echo site_url('compte/connecter');?>">Connexion</a></li>
 
             </ul>
         </div>

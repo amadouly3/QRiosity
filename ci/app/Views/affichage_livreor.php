@@ -13,12 +13,7 @@
   <a class="btn btn-primary" href="<?php echo site_url('livreor/ajouter'); ?>">Ajouter un commentaire</a>
 </div>
 
-<div class="livre-or">
-  <h1 class="livre-or-titre"><?php echo $titre; ?></h1>
-  
-  <div class="text-center mb-4">
-  <a class="btn btn-primary" href="<?php echo site_url('livreor/ajouter'); ?>">Ajouter un commentaire</a>
-</div>
+
  
 <?php
 if (!empty($livre)) {

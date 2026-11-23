@@ -1,4 +1,9 @@
 <?php
+//LY Amadou
+//L3 IFA
+//Projet Qriosity 
+//Annee 2026 
+
 namespace App\Models;
 use CodeIgniter\Model;
 class Db_model extends Model
@@ -11,22 +16,33 @@ class Db_model extends Model
         // $this->db = \Config\Database::connect();
     }
 //le nombre de compte
-    public function get_all_compte()
+    public function get_all_compte($pseudo)
     {
-        $resultat = $this->db->query("SELECT cpt_pseudo FROM t_compte_cpt;");
+        $requete="SELECT cpt_id, cpt_pseudo, pro_prenom, pro_nom, pro_role, pro_etat
+          FROM t_compte_cpt
+          LEFT JOIN t_profil_pro USING (cpt_id)
+          WHERE cpt_pseudo<>".$this->db->escape($pseudo)."
+          ORDER BY pro_etat='A' DESC, cpt_pseudo;";
+            $resultat = $this->db->query($requete);
+            return $resultat->getResultArray();
         return $resultat->getResultArray();
     }
 //afficher une actualite
     public function get_actualite($numero)
     {
-        $requete="SELECT * FROM t_actualite_act WHERE act_id=".$numero.";";
+        $requete="SELECT * FROM t_actualite_act WHERE act_id=".$numero." ;";
         $resultat = $this->db->query($requete);
         return $resultat->getRow();
     }
 //les actualite publiee
     public function get_all_actualite()
     {
-        $requete="SELECT * FROM t_actualite_act WHERE act_etat='P';";
+        $requete="SELECT act_id, act_intitule, act_description, act_date_publication, cpt_pseudo
+        FROM t_actualite_act
+        JOIN t_compte_cpt USING (cpt_id)
+        WHERE act_etat = 'P'
+        ORDER BY act_date_publication DESC
+        LIMIT 8;";
         $resultat = $this->db->query($requete);
         return $resultat->getResultArray();
     }
@@ -38,16 +54,16 @@ class Db_model extends Model
         return $resultat->getRow();
     }
     // Insertion d un compte
-    public function set_compte($login, $mot_de_passe, $nom_fichier)
+    public function set_compte($login, $mot_de_passe)
     {
-        $sql="INSERT INTO t_compte_cpt VALUES(NULL,'".$login."','".$mot_de_passe."','".$nom_fichier."');";
+        $sql="INSERT INTO t_compte_cpt VALUES(NULL,".$this->db->escape($login).",SHA2(CONCAT('Qriosity#',".$this->db->escape($mot_de_passe)."),256));";
         return $this->db->query($sql);
     }
 
 //la configuration de l expo
     public function get_config_expo()
     {
-        $requete="SELECT pre_intitule, pre_description, pre_rue, pre_code_postale, pre_ville,
+        $requete="SELECT pre_intitule, pre_description, pre_rue, pre_code_postale, pre_ville,pre_tel,
             pre_date_debut, pre_date_fin,
             DATEDIFF(pre_date_debut, CURDATE()) AS vernissage 
             FROM t_presentation_pre;";
@@ -106,6 +122,56 @@ class Db_model extends Model
         LEFT JOIN t_exposant_exp USING (exp_id)
         WHERE ovr_code = ".$this->db->escape($code).";");
         return $requete->getResultArray();
+    }
+    //Verification d'un compte
+    public function connect_compte($u,$p)
+    {
+        $sql="SELECT connexion(".$this->db->escape($u).",".$this->db->escape($p).")
+        AS resultat;";
+
+        $resultat=$this->db->query($sql);
+        $ligne=$resultat->getRow();
+        if($ligne->resultat==1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    //Donne le role de l'utilisateur 
+    public function get_role($pseudo)
+    {
+        $requete="SELECT pro_role
+                  FROM t_compte_cpt
+                  JOIN t_profil_pro USING (cpt_id)
+                  WHERE cpt_pseudo=".$this->db->escape($pseudo).";";
+        $resultat=$this->db->query($requete);
+        $ligne=$resultat->getRow();
+        return $ligne->pro_role;
+    }
+
+    //donnee du profil
+    public function get_profil($pseudo)
+    {
+        $requete="SELECT cpt_pseudo, pro_prenom, pro_nom, pro_role, pro_etat, pro_date
+                  FROM t_compte_cpt
+                  LEFT JOIN t_profil_pro USING (cpt_id)
+                  WHERE cpt_pseudo=".$this->db->escape($pseudo).";";
+        $resultat=$this->db->query($requete);
+        return $resultat->getRow();
+    }
+
+        public function set_profil($pseudo,$prenom,$nom,$mdp)
+    {
+        $requete="UPDATE t_profil_pro
+                  JOIN t_compte_cpt USING (cpt_id)
+                  SET pro_prenom=".$this->db->escape($prenom).",
+                      pro_nom=".$this->db->escape($nom).",
+                      cpt_mdp=SHA2(CONCAT('Qriosity#',".$this->db->escape($mdp)."),256)
+                  WHERE cpt_pseudo=".$this->db->escape($pseudo).";";
+        $this->db->query($requete);
     }
 
 

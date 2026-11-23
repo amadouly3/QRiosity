@@ -99,6 +99,18 @@
 
 .actualites .vide { padding: 2rem 0; text-align: center; color: #8a7b66; font-size: 1.2rem; }
 
+.actualites .table a {
+  color: #5a3520 !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  border-bottom: 2px solid #c8a165;
+}
+
+.actualites .table a:hover {
+  color: #8a5a36 !important;
+  border-bottom-color: #5a3520;
+}
+
 @media (max-width: 576px) {
   .hero { padding: 7rem 1rem 3rem; }
   .hero-titre { font-size: 1.9rem; }

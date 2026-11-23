@@ -1,37 +1,42 @@
-<link rel="stylesheet" href="<?php echo base_url();?>bootstrap/css/comptes_creer.css">
+<div class="p-4">
+<div class="row justify-content-center">
+<div class="col-md-8 col-lg-6">
+<div class="card shadow-sm">
 
-<div class="form-carte">
-<div class="form-entete">
-<h2><?php echo $titre; ?></h2>
+<div class="card-header">
+<h4 class="mb-0"><?php echo $titre; ?></h4>
 </div>
 
-<div class="form-corps">
-<div class="form-erreur"><?= session()->getFlashdata('error') ?></div>
+<div class="card-body p-4">
+<?php if (session()->getFlashdata('error')) : ?>
+<div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
+<?php endif; ?>
 
 <?php
 // Création d’un formulaire qui pointe vers l’URL de base + /compte/creer
-echo form_open_multipart('/compte/creer'); ?>
+echo form_open('/compte/creer'); ?>
 <?= csrf_field() ?>
 
 <div class="mb-3">
-<label for="pseudo" class="form-label">Pseudo : </label>
-<input type="input" name="pseudo" id="pseudo" class="form-control">
-<?= validation_show_error('pseudo') ?>
-</div>
-
-<div class="mb-3">
-<label for="mdp" class="form-label">Mot de passe : </label>
-<input type="password" name="mdp" id="mdp" class="form-control">
-<?= validation_show_error('mdp') ?>
+<label for="pseudo" class="form-label">Pseudo (adresse e-mail) : </label>
+<input type="text" name="pseudo" id="pseudo" class="form-control" value="<?= set_value('pseudo') ?>">
+<div class="text-danger small"><?= validation_show_error('pseudo') ?></div>
 </div>
 
 <div class="mb-4">
-<label for="fichier" class="form-label">Image pour le profil : </label>
-<input type="file" name="fichier" id="fichier" class="form-control">
-<?= validation_show_error('fichier') ?>
+<label for="mdp" class="form-label">Mot de passe : </label>
+<input type="password" name="mdp" id="mdp" class="form-control">
+<div class="text-danger small"><?= validation_show_error('mdp') ?></div>
 </div>
 
-<input type="submit" name="submit" value="Créer un nouveau compte" class="btn-valider">
+<div class="d-flex justify-content-between">
+<a href="<?php echo site_url('compte/lister'); ?>" class="btn btn-outline-secondary">Annuler</a>
+<input type="submit" name="submit" value="Créer un nouveau compte" class="btn btn-primary">
+</div>
 </form>
+</div>
+
+</div>
+</div>
 </div>
 </div>

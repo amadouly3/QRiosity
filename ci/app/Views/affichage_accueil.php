@@ -4,16 +4,12 @@
 <header class="hero">
   <div class="hero-contenu">
     <h1 class="hero-titre"><?php echo ($expo["pre_intitule"]); ?></h1>
+    <p><?php echo ($expo["pre_description"]); ?></p>
     <p class="hero-vernissage">Le vernissage aura lieu dans <?= $expo['vernissage']; ?> jour(s).</p>
     <p class="hero-sous-titre"><?php echo $titre; ?></p>
   </div>
 </header>
 <?php endforeach; ?>
-
-<div class="accueil-liens">
-  <a class="btn-statique" href="<?php echo site_url('statique');?>">Voir la page statique</a>
-  <p class="url-base">URL de base : <?php echo base_url(); ?></p>
-</div>
 
 <div class="actualites">
   <h2 class="section-titre">Dernières actualités</h2>
@@ -22,7 +18,7 @@
   <div class="table-responsive">
     <table class="table table-striped table-hover">
       <thead class="table-dark">
-        <tr><th>Date</th><th>Titre</th><th>Description</th></tr>
+        <tr><th>Date</th><th>Titre</th><th>Description</th><th>Auteur</th></tr>
       </thead>
       <tbody>
 <?php foreach ($actualites as $actu) : ?>
@@ -32,6 +28,7 @@
               <?php echo ($actu["act_intitule"]); ?></a>
           </td>
           <td><?php echo ($actu["act_description"]); ?></td>
+          <td><?php echo ($actu["cpt_pseudo"]); ?></td>
         </tr>
 <?php endforeach; ?>
       </tbody>

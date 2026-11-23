@@ -1,0 +1,122 @@
+/* Page "liste des comptes" : même charte que Spark Admin (vert foncé + lime) */
+.comptes {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem;
+}
+
+.comptes-carte {
+  background: #fff;
+  border: 1px solid #e3e8e5;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(5, 28, 18, .06);
+  overflow: hidden;
+}
+
+.comptes-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.75rem;
+  border-bottom: 1px solid #e9eeeb;
+}
+
+.comptes-titre {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #051c12;
+}
+
+.comptes-nombre {
+  padding: .3rem .85rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: #3d5a05;
+  background: #eefccb;
+  border-radius: 999px;
+}
+
+.comptes-barre {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.75rem 0;
+}
+
+.btn-compte {
+  display: inline-block;
+  padding: .55rem 1.1rem;
+  font-weight: 600;
+  color: #051c12;
+  text-decoration: none;
+  background: #b4f105;
+  border-radius: 10px;
+  transition: background .2s, transform .2s;
+}
+
+.btn-compte:hover {
+  color: #051c12;
+  background: #a2dc07;
+  transform: translateY(-1px);
+}
+
+/* Tableau */
+.comptes-table {
+  width: 100%;
+  margin: 0;
+}
+
+.comptes-table thead th {
+  padding: 1rem 1.75rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #6b7a75;
+  background: transparent;
+  border-bottom: 1px solid #e9eeeb;
+}
+
+.comptes-table tbody td {
+  padding: 1rem 1.75rem;
+  vertical-align: middle;
+  color: #1b2b24;
+  border-bottom: 1px solid #f0f3f1;
+}
+
+.comptes-table tbody tr:hover td { background: #f7faf5; }
+.comptes-table tbody tr:last-child td { border-bottom: none; }
+
+/* Étiquettes statut / état */
+.etiquette {
+  display: inline-block;
+  padding: .25rem .7rem;
+  font-size: .8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.etiquette-admin        { color: #b4f105; background: #051c12; }
+.etiquette-orga         { color: #12281e; background: #e8efec; }
+.etiquette-actif        { color: #2e5d0a; background: #e6f7d4; }
+.etiquette-desactive    { color: #a12a2a; background: #fde8e8; }
+.etiquette-sansprofil   { color: #6b7a75; background: #eef0f1; }
+
+/* Icônes d'actions (inactives pour le moment) */
+.compte-actions {
+  white-space: nowrap;
+  color: #98a6a0;
+}
+.compte-actions i {
+  margin-right: .6rem;
+  font-size: 1.05rem;
+  opacity: .55;
+}
+
+.comptes-vide {
+  padding: 2.5rem 1rem;
+  margin: 0;
+  text-align: center;
+  color: #6b7a75;
+}

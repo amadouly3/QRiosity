@@ -8,6 +8,7 @@
                     <p><?php echo ($expo["pre_rue"]); ?></p>
                     <p><?php echo ($expo["pre_ville"]); ?></p>
                     <p><?php echo ($expo["pre_code_postale"]); ?></p>
+                    <p><?php echo ($expo["pre_tel"]); ?></p>
                     <?php endforeach; ?>
 
                 </div>
