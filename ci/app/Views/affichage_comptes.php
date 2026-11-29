@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?php echo base_url();?>bootstrap/css/comptes_admin.css">
+<link rel="stylesheet" href="<?php echo base_url();?>bootstrap2/assets/css/comptes_admin.css">
 
 <div class="comptes">
   <div class="comptes-entete">
@@ -20,6 +20,7 @@ if (! empty($logins) && is_array($logins))
         <th>Prénom</th>
         <th>Statut</th>
         <th>État</th>
+        <th>date de Creation</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -39,7 +40,12 @@ if (! empty($logins) && is_array($logins))
         <td><?php
             if ($compte["pro_etat"] == 'A') { echo 'Activé'; }
             elseif ($compte["pro_etat"] == 'D') { echo 'Désactivé'; }
-            else { echo 'Sans profil'; } ?></td>
+             ?>
+        </td>
+        <td >
+            <?= esc($compte["pro_date"]) ?>
+        </td>
+
         <td class="text-muted" style="opacity:.4;">
           <i class="bi bi-eye me-2"></i>
           <i class="bi bi-pencil me-2"></i>

@@ -18,10 +18,12 @@
               <span>Mon profil</span>
             </a>
           </li>
-          <!-- Futurs liens de l'administrateur : copier ce bloc et changer l'URL, l'icône et le texte-->
-          
-          
-           
+          <li class="sidebar-menu-item">
+            <a href="<?php echo site_url('ticket/lister'); ?>" class="sidebar-menu-link" title="Tickets">
+              <i class="bi bi-ticket-perforated"></i>
+              <span>Tickets</span>
+            </a>
+          </li>
           <li class="sidebar-menu-item">
             <a href="<?php echo site_url('compte/deconnecter'); ?>" class="sidebar-menu-link" title="Déconnexion">
               <i class="bi bi-box-arrow-right"></i>

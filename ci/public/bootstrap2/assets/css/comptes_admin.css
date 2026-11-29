@@ -120,3 +120,8 @@
   text-align: center;
   color: #6b7a75;
 }
+
+/* Icône de modération des commentaires */
+.compte-actions .icone-actif     { color: #3a9a0f; opacity: 1; }
+.compte-actions .icone-desactive { color: #d64545; opacity: 1; }
+.compte-actions button:hover i   { transform: scale(1.2); }

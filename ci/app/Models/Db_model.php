@@ -18,7 +18,7 @@ class Db_model extends Model
 //le nombre de compte
     public function get_all_compte($pseudo)
     {
-        $requete="SELECT cpt_id, cpt_pseudo, pro_prenom, pro_nom, pro_role, pro_etat
+        $requete="SELECT cpt_id, cpt_pseudo, pro_prenom, pro_nom, pro_role, pro_etat,pro_date
           FROM t_compte_cpt
           LEFT JOIN t_profil_pro USING (cpt_id)
           WHERE cpt_pseudo<>".$this->db->escape($pseudo)."
@@ -116,7 +116,7 @@ class Db_model extends Model
         public function get_oeuvre($code)
     {
         $requete = $this->db->query("SELECT ovr_id, ovr_nom, ovr_photo, ovr_type, ovr_presentation, ovr_code,
-        exp_id, exp_nom, exp_prenom, exp_code_exposant
+            exp_id, exp_nom, exp_prenom, exp_code_exposant
         FROM t_oeuvre_ovr
         LEFT JOIN t_expo_oeuvre_exo USING (ovr_id)
         LEFT JOIN t_exposant_exp USING (exp_id)
@@ -172,6 +172,59 @@ class Db_model extends Model
                       cpt_mdp=SHA2(CONCAT('Qriosity#',".$this->db->escape($mdp)."),256)
                   WHERE cpt_pseudo=".$this->db->escape($pseudo).";";
         $this->db->query($requete);
+    }
+
+    // Tous les tickets avec leur commentaire
+    public function get_all_ticket()
+    {
+        $requete="SELECT tik_id, tik_matricule, tik_mdp, tik_date_ajout, com_description, com_etat
+                  FROM t_ticket_tik
+                  LEFT JOIN t_commentaire_com USING (tik_id)
+                  ORDER BY tik_date_ajout DESC, tik_id DESC;";
+        $resultat = $this->db->query($requete);
+        return $resultat->getResultArray();
+    }
+
+    // Genere un ticket pour l'organisateur connecte
+    public function set_ticket($pseudo)
+    {
+        $requete="INSERT INTO t_ticket_tik (tik_id, vit_id, cpt_id, tik_mdp, tik_matricule, tik_date_ajout)
+                  VALUES (NULL, NULL,
+                  (SELECT cpt_id FROM t_compte_cpt WHERE cpt_pseudo=".$this->db->escape($pseudo)."),
+                  SUBSTRING(REPLACE(UUID(), '-', ''), 1, 15), '000000', NOW());";
+        $this->db->query($requete);
+        $requete="UPDATE t_ticket_tik SET tik_matricule = LPAD(tik_id, 6, '0') WHERE tik_id = LAST_INSERT_ID();";
+        $this->db->query($requete);
+    }
+
+    // Supprime un ticket (avec son commentaire, et son visiteur si c'était son seul ticket)
+    public function delete_ticket($tik_id)
+    {
+        $requete="CALL supprimer_un_ticket(".(int) $tik_id.");";
+        $this->db->query($requete);
+    }
+
+        // Active ou désactive le commentaire d'un ticket
+    public function moderer_commentaire($tik_id)
+    {
+        $tik_id = (int) $tik_id;
+
+        $requete="SELECT com_etat FROM t_commentaire_com WHERE tik_id=".$tik_id.";";
+        $ligne=$this->db->query($requete)->getRow();
+
+        if ($ligne != null)
+        {
+            if ($ligne->com_etat == 'A')
+            {
+                $etat='C';
+            }
+            else
+            {
+                $etat='A';
+            }
+            $requete="UPDATE t_commentaire_com SET com_etat='".$etat."' WHERE tik_id=".$tik_id.";";
+            $this->db->query($requete);
+        }
     }
 
 
