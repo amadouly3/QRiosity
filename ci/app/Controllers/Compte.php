@@ -71,7 +71,7 @@ class Compte extends BaseController
             return redirect()->to('compte/connecter');
         }
         $data['nbcomptes']=$this->model->get_nbcomptes();
-        $data['titre']="Liste de tous les comptes";
+        $data['titre']="Listes de tous les comptes";
         $data['config'] = $this->model->get_config_expo();
         $data['logins'] = $this->model->get_all_compte($session->get('a_user'));
 
@@ -171,7 +171,7 @@ class Compte extends BaseController
         }
     }
 
-        public function modifier_profil()
+    public function modifier_profil()
     {
         $session=session();
         if (! $session->has('a_user'))

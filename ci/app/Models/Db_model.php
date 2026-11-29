@@ -18,7 +18,7 @@ class Db_model extends Model
 //le nombre de compte
     public function get_all_compte($pseudo)
     {
-        $requete="SELECT cpt_id, cpt_pseudo, pro_prenom, pro_nom, pro_role, pro_etat
+        $requete="SELECT cpt_id, cpt_pseudo, pro_prenom, pro_nom, pro_role, pro_etat,pro_date
           FROM t_compte_cpt
           LEFT JOIN t_profil_pro USING (cpt_id)
           WHERE cpt_pseudo<>".$this->db->escape($pseudo)."
@@ -116,7 +116,7 @@ class Db_model extends Model
         public function get_oeuvre($code)
     {
         $requete = $this->db->query("SELECT ovr_id, ovr_nom, ovr_photo, ovr_type, ovr_presentation, ovr_code,
-        exp_id, exp_nom, exp_prenom, exp_code_exposant
+            exp_id, exp_nom, exp_prenom, exp_code_exposant
         FROM t_oeuvre_ovr
         LEFT JOIN t_expo_oeuvre_exo USING (ovr_id)
         LEFT JOIN t_exposant_exp USING (exp_id)
