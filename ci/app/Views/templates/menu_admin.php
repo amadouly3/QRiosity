@@ -2,7 +2,7 @@
          Menu latéral (sidebar)
          ========================================== -->
   <div class="sidebar-wrapper" id="sidebar">
-    <a href="<?php echo site_url('compte/afficher_profil'); ?>" class="sidebar-brand">
+    <a href="<?php echo site_url('compte/accueil'); ?>" class="sidebar-brand">
       <i class="bi bi-asterisk"></i>
       <span>QRiosity</span>
     </a>
@@ -13,20 +13,26 @@
         <ul class="sidebar-menu-list">
           
           <li class="sidebar-menu-item">
-            <a href="<?php echo site_url('compte/afficher_profil'); ?>" class="sidebar-menu-link active" title="Mon profil">
+              <a href="<?php echo site_url('compte/accueil'); ?>" class="sidebar-menu-link <?= (uri_string() == 'compte/accueil') ? 'active' : '' ?>" title="Accueil">
+                <i class="bi bi-house-door"></i>
+                <span>Accueil</span>
+              </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="<?php echo site_url('compte/afficher_profil'); ?>" class="sidebar-menu-link <?= (uri_string() == 'compte/afficher_profil') ? 'active' : '' ?>" title="Mon profil">
               <i class="bi bi-person-circle"></i>
               <span>Mon profil</span>
             </a>
           </li>
           <!-- Futurs liens de l'administrateur : copier ce bloc et changer l'URL, l'icône et le texte-->
-          
+
           <li class="sidebar-menu-item">
-            <a href="<?php echo site_url('compte/lister'); ?>" class="sidebar-menu-link" title="...">
+            <a href="<?php echo site_url('compte/lister'); ?>" class="sidebar-menu-link <?= (uri_string() == 'compte/lister') ? 'active' : '' ?>" title="Comptes/Profils">
               <i class="bi bi-table"></i>
-              <span>Liste des comptes</span>
+              <span>Comptes/Profils</span>
             </a>
           </li>
-           
+
           <li class="sidebar-menu-item">
             <a href="<?php echo site_url('compte/deconnecter'); ?>" class="sidebar-menu-link" title="Déconnexion">
               <i class="bi bi-box-arrow-right"></i>

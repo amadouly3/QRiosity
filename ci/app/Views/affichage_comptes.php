@@ -1,7 +1,10 @@
-<link rel="stylesheet" href="<?php echo base_url();?>bootstrap/css/comptes_admin.css">
+<link rel="stylesheet" href="<?php echo base_url();?>bootstrap2/assets/css/comptes_admin.css">
 
 <div class="comptes">
   <div class="comptes-entete">
+    <?php if (session()->getFlashdata('message')) : ?>
+    <div class="alert alert-success m-3"><?= esc(session()->getFlashdata('message')) ?></div>
+    <?php endif; ?>
     <h3 class="comptes-titre"><?php echo $titre; ?></h3>
     <span class="comptes-nombre"><?php echo $nbcomptes->nb; ?> compte(s)</span>
   </div>
@@ -20,6 +23,7 @@ if (! empty($logins) && is_array($logins))
         <th>Prénom</th>
         <th>Statut</th>
         <th>État</th>
+        <th>date de Creation</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -39,12 +43,31 @@ if (! empty($logins) && is_array($logins))
         <td><?php
             if ($compte["pro_etat"] == 'A') { echo 'Activé'; }
             elseif ($compte["pro_etat"] == 'D') { echo 'Désactivé'; }
-            else { echo 'Sans profil'; } ?></td>
+             ?>
+        </td>
+        <td >
+            <?= esc($compte["pro_date"]) ?>
+        </td>
+
         <td class="text-muted" style="opacity:.4;">
-          <i class="bi bi-eye me-2"></i>
-          <i class="bi bi-pencil me-2"></i>
-          <i class="bi bi-slash-circle me-2"></i>
-          <i class="bi bi-trash"></i>
+          
+          <td class="compte-actions">
+            <i class="bi bi-eye"></i>
+            <i class="bi bi-pencil"></i>
+            <?php if ($compte["pro_etat"] != null) : ?>
+                      <?php echo form_open('/compte/moderer', ['class' => 'd-inline']); ?>
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="cpt_id" value="<?= esc($compte["cpt_id"]) ?>">
+                        <button type="submit" style="background:none;border:0;padding:0;color:inherit;cursor:pointer;"
+                                title="<?= ($compte["pro_etat"] == 'A') ? 'Profil activé : cliquer pour le désactiver' : 'Profil désactivé : cliquer pour le réactiver' ?>">
+                          <i class="bi <?= ($compte["pro_etat"] == 'A') ? 'bi-toggle-on icone-actif' : 'bi-toggle-off icone-desactive' ?>"></i>
+                        </button>
+                      </form>
+            <?php else : ?>
+                      <i class="bi bi-slash-circle"></i>
+            <?php endif; ?>
+                      <i class="bi bi-trash"></i>
+          </td>
         </td>
       </tr>
 <?php

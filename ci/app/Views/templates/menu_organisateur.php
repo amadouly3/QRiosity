@@ -2,7 +2,7 @@
          Menu latéral (sidebar)
          ========================================== -->
   <div class="sidebar-wrapper" id="sidebar">
-    <a href="<?php echo site_url('compte/afficher_profil'); ?>" class="sidebar-brand">
+    <a href="<?php echo site_url('compte/accueil'); ?>" class="sidebar-brand">
       <i class="bi bi-asterisk"></i>
       <span>QRiosity</span>
     </a>
@@ -12,16 +12,24 @@
         <div class="sidebar-menu-title">Menu Organisateur</div>
         <ul class="sidebar-menu-list">
           
+            <li class="sidebar-menu-item">
+              <a href="<?php echo site_url('compte/accueil'); ?>" class="sidebar-menu-link <?= (uri_string() == 'compte/accueil') ? 'active' : '' ?>" title="Accueil">
+                <i class="bi bi-house-door"></i>
+                <span>Accueil</span>
+              </a>
+            </li>
           <li class="sidebar-menu-item">
-            <a href="<?php echo site_url('compte/afficher_profil'); ?>" class="sidebar-menu-link active" title="Mon profil">
+            <a href="<?php echo site_url('compte/afficher_profil'); ?>" class="sidebar-menu-link <?= (uri_string() == 'compte/afficher_profil') ? 'active' : '' ?>" title="Mon profil">
               <i class="bi bi-person-circle"></i>
               <span>Mon profil</span>
             </a>
           </li>
-          <!-- Futurs liens de l'administrateur : copier ce bloc et changer l'URL, l'icône et le texte-->
-          
-          
-           
+          <li class="sidebar-menu-item">
+            <a href="<?php echo site_url('ticket/lister'); ?>" class="sidebar-menu-link <?= (uri_string() == 'ticket/lister') ? 'active' : '' ?>" title="Tickets">
+              <i class="bi bi-ticket-perforated"></i>
+              <span>Tickets</span>
+            </a>
+          </li>
           <li class="sidebar-menu-item">
             <a href="<?php echo site_url('compte/deconnecter'); ?>" class="sidebar-menu-link" title="Déconnexion">
               <i class="bi bi-box-arrow-right"></i>

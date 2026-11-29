@@ -68,10 +68,10 @@ class Compte extends BaseController
         $session=session();
         if (! $session->has('a_user') || $session->get('role')!='A')
         {
-            return redirect()->to('compte/connecter');
+            return redirect()->to('compte/deconnecter');
         }
         $data['nbcomptes']=$this->model->get_nbcomptes();
-        $data['titre']="Liste de tous les comptes";
+        $data['titre']="Listes de tous les comptes";
         $data['config'] = $this->model->get_config_expo();
         $data['logins'] = $this->model->get_all_compte($session->get('a_user'));
 
@@ -144,6 +144,28 @@ class Compte extends BaseController
         . view('templates/bas');
     }
 
+    public function accueil()
+    {
+        $session=session();
+        if (! $session->has('a_user'))
+        {
+
+            return redirect()->to('compte/deconnecter');
+        }
+        if ($session->get('role')=='A')
+        {
+            $menu='templates/menu_admin';
+        }
+        else
+        {
+            $menu='templates/menu_organisateur';
+        }
+        return view('templates/haut_admin')
+        . view($menu)
+        . view('connexion/compte_accueil')
+        . view('templates/bas_admin');
+    }
+
     public function afficher_profil()
     {
         $session=session();
@@ -167,16 +189,16 @@ class Compte extends BaseController
         }
         else
         {
-            return redirect()->to('compte/connecter');
+            return redirect()->to('compte/deconnecter');
         }
     }
 
-        public function modifier_profil()
+    public function modifier_profil()
     {
         $session=session();
         if (! $session->has('a_user'))
         {
-            return redirect()->to('compte/connecter');
+            return redirect()->to('compte/deconnecter');
         }
         if ($session->get('role')=='A')
         {
@@ -223,7 +245,38 @@ class Compte extends BaseController
         . view('templates/bas_admin');
     }
 
-        public function deconnecter()
+    public function moderer()
+    {
+        $session=session();
+        if (! $session->has('a_user') || $session->get('role')!='A')
+        {
+            return redirect()->to('compte/deconnecter');
+        }
+        if ($this->request->getMethod()=="POST")
+        {
+            $cpt_id=(int) $this->request->getVar('cpt_id');
+            if ($cpt_id == 1) {
+                return redirect()->to('compte/lister')->with('message', 'Le compte de l\'administrateur principal est protégé !');
+            }
+            if ($cpt_id > 0)
+            {
+                $etat=$this->model->moderate_profil($cpt_id);
+                if ($etat == 'A')
+                {
+                    return redirect()->to('compte/lister')->with('message', 'Profil activé !');
+                }
+                if ($etat == 'D')
+                {
+                    return redirect()->to('compte/lister')->with('message', 'Profil désactivé !');
+                }
+                return redirect()->to('compte/lister')->with('message', 'Ce compte n\'a pas de profil !');
+            }
+        }
+        return redirect()->to('compte/lister');
+    }
+
+
+    public function deconnecter()
         {
             $session=session();
             $session->destroy();

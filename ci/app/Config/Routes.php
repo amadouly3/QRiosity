@@ -7,6 +7,7 @@ use App\Controllers\Compte;
 use App\Controllers\Actualite;
 use App\Controllers\Livreor;
 use App\Controllers\Oeuvre;
+use App\Controllers\Ticket;
 
 
 /** @var RouteCollection $routes */
@@ -33,8 +34,20 @@ $routes->get('oeuvre', [Oeuvre::class,'fiche']); // si le code de l oeuvre est a
 $routes->get('compte/connecter', [Compte::class, 'connecter']);
 $routes->post('compte/connecter', [Compte::class, 'connecter']);
 
+$routes->get('compte/accueil', [Compte::class,'accueil']);
+
 $routes->get('compte/deconnecter', [Compte::class, 'deconnecter']);
 $routes->get('compte/afficher_profil', [Compte::class, 'afficher_profil']);
 
 $routes->get('compte/modifier_profil', [Compte::class, 'modifier_profil']);
 $routes->post('compte/modifier_profil', [Compte::class, 'modifier_profil']);
+
+
+$routes->get('ticket/lister', [Ticket::class,'lister']);
+$routes->get('ticket/generer', [Ticket::class,'generer']);
+$routes->post('ticket/generer', [Ticket::class,'generer']);
+$routes->post('ticket/supprimer', [Ticket::class,'supprimer']);
+
+$routes->post('ticket/moderer', [Ticket::class,'moderer']);
+
+$routes->post('compte/moderer', [Compte::class,'moderer']);

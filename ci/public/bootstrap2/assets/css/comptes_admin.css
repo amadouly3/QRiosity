@@ -120,3 +120,235 @@
   text-align: center;
   color: #6b7a75;
 }
+
+/* Icône de modération des commentaires */
+.compte-actions .icone-actif     { color: #3a9a0f; opacity: 1; }
+.compte-actions .icone-desactive { color: #d64545; opacity: 1; }
+.compte-actions button:hover i   { transform: scale(1.2); }
+
+
+/* Page d'accueil de l'espace privé */
+.accueil-admin {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.accueil-carte {
+  width: 100%;
+  max-width: 640px;
+  padding: 3.5rem 3rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e3e8e5;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(5, 28, 18, .08);
+}
+
+.accueil-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.75rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #b4f105;
+  background: #051c12;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px #eefccb;
+}
+
+.accueil-salut {
+  margin: 0 0 .5rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #051c12;
+}
+
+.accueil-pseudo {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  color: #6b7a75;
+  word-break: break-all;
+}
+
+.accueil-role {
+  padding: .4rem 1.1rem;
+  font-size: .95rem;
+}
+
+.accueil-texte {
+  margin: 1.5rem 0 0;
+  font-size: 1.1rem;
+  color: #4a5a54;
+}
+
+.accueil-date {
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  font-size: .9rem;
+  color: #98a6a0;
+  border-top: 1px solid #e9eeeb;
+}
+
+
+/* Page de profil */
+.profil-carte {
+  width: 100%;
+  max-width: 760px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3e8e5;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(5, 28, 18, .08);
+}
+
+.profil-entete {
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  background: #051c12;
+}
+
+.profil-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 1.25rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #051c12;
+  background: #b4f105;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(180, 241, 5, .25);
+}
+
+.profil-pseudo {
+  margin: 0 0 .85rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  word-break: break-all;
+}
+
+.profil-role {
+  display: inline-block;
+  padding: .35rem 1rem;
+  font-size: .85rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.profil-role-admin { color: #051c12; background: #b4f105; }
+.profil-role-orga  { color: #fff; background: rgba(255, 255, 255, .18); }
+
+.profil-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.profil-item {
+  padding: 1.1rem 1.25rem;
+  background: #f7faf5;
+  border: 1px solid #e9eeeb;
+  border-radius: 14px;
+}
+.profil-item small {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #6b7a75;
+}
+.profil-item span {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #051c12;
+}
+
+.profil-vide {
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  color: #6b7a75;
+}
+
+.profil-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  padding: 0 2rem 2rem;
+}
+
+.btn-compte-sec {
+  display: inline-block;
+  padding: .55rem 1.1rem;
+  font-weight: 600;
+  color: #051c12;
+  text-decoration: none;
+  border: 1px solid #cdd6d1;
+  border-radius: 10px;
+  transition: background .2s;
+}
+.btn-compte-sec:hover { color: #051c12; background: #f0f3f1; }
+
+/* Formulaire de modification du profil */
+.profil-sous-titre {
+  margin: 0 0 .35rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #b4f105;
+}
+
+.profil-formulaire { padding: 2rem; }
+
+.profil-formulaire .form-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.profil-formulaire .form-label {
+  font-size: .9rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.profil-formulaire .form-control {
+  padding: .7rem .9rem;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+}
+.profil-formulaire .form-control:focus {
+  border-color: #b4f105;
+  box-shadow: 0 0 0 .2rem rgba(180, 241, 5, .3);
+}
+.profil-formulaire .form-control[readonly] {
+  color: #6b7a75;
+  background: #f0f3f1;
+}
+
+/* Messages d'erreur de validation_show_error() */
+.profil-formulaire .help-block {
+  display: block;
+  margin-top: .3rem;
+  font-size: .85rem;
+  color: #d64545;
+}
+
+.profil-formulaire .profil-actions {
+  padding: 0;
+  margin-top: 1.5rem;
+}
