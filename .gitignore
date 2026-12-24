@@ -12,3 +12,6 @@ ci/writable/uploads/*
 
 ci/writable/debugbar/*
 !ci/writable/debugbar/.gitkeep
+
+# Fichier de configuration local (identifiants BDD) : ne jamais le versionner
+ci/.env

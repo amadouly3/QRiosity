@@ -22,6 +22,9 @@ class Database extends Config
     /**
      * The default database connection.
      *
+     * Les identifiants (hostname, username, password, database) ne sont pas
+     * écrits ici : ils sont lus dans le fichier ci/.env (voir .env.example).
+     *
      * @var array<string, mixed>
      */
     public array $default = [
