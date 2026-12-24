@@ -30,6 +30,7 @@ class Db_model extends Model
 //afficher une actualite
     public function get_actualite($numero)
     {
+        $numero = (int) $numero;
         $requete="SELECT * FROM t_actualite_act WHERE act_id=".$numero." ;";
         $resultat = $this->db->query($requete);
         return $resultat->getRow();
