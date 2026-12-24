@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>17</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>697</x>
+      <y>340</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_compte_cpt
+--
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>34</x>
+      <y>578</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_visiteur_vis
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>204</x>
+      <y>170</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_ticket_tik
+--
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1479</x>
+      <y>1241</y>
+      <w>170</w>
+      <h>119</h>
+    </coordinates>
+    <panel_attributes>t_langue_lge
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>323</x>
+      <y>578</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_commentaire_com
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>272</x>
+      <y>1020</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_actu_act
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>935</x>
+      <y>1105</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_oeuvr_catalog
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1479</x>
+      <y>357</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_profil_pro
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1020</x>
+      <y>646</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_exposant_exp
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1955</x>
+      <y>986</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>
+--
+traduction</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>357</x>
+      <y>221</y>
+      <w>425</w>
+      <h>153</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=0..*
+m2=1..1
+emet &gt;</panel_attributes>
+    <additional_attributes>10.0;10.0;230.0;70.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>102</x>
+      <y>289</y>
+      <w>272</w>
+      <h>323</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..*
+m2=1..1
+appartient &gt;</panel_attributes>
+    <additional_attributes>100.0;10.0;10.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>323</x>
+      <y>289</y>
+      <w>238</w>
+      <h>323</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=0..1
+m2=1..1
+commente &gt;</panel_attributes>
+    <additional_attributes>50.0;170.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>357</x>
+      <y>459</y>
+      <w>476</w>
+      <h>595</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..1
+m2=0..*
+poste&gt;</panel_attributes>
+    <additional_attributes>240.0;10.0;10.0;330.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>850</x>
+      <y>374</y>
+      <w>663</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..1
+m2=0..1
+poste&gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;370.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>850</x>
+      <y>442</y>
+      <w>255</w>
+      <h>238</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..1
+m2=0..*
+ecrit&gt;</panel_attributes>
+    <additional_attributes>10.0;10.0;120.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1173</x>
+      <y>680</y>
+      <w>323</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..*
+m2=0..*
+expose&gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;170.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1513</x>
+      <y>748</y>
+      <w>153</w>
+      <h>527</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..*
+m2=0..*
+traduit&gt;</panel_attributes>
+    <additional_attributes>10.0;290.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1462</x>
+      <y>629</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_oeuvre_ovr
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1479</x>
+      <y>68</y>
+      <w>170</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>t_presentation_pre
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1003</x>
+      <y>765</y>
+      <w>289</w>
+      <h>374</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..*
+m2=0..*
+met en vente&gt;</panel_attributes>
+    <additional_attributes>80.0;10.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1513</x>
+      <y>969</y>
+      <w>544</w>
+      <h>51</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;300.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>850</x>
+      <y>119</y>
+      <w>663</w>
+      <h>272</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..1
+m2=0..1
+cree&gt;</panel_attributes>
+    <additional_attributes>10.0;140.0;370.0;10.0</additional_attributes>
+  </element>
+</diagram>
