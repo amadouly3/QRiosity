@@ -5,10 +5,15 @@ Projet individuel réalisé en **Licence 3 Informatique** à l'Université de Br
 
 **Technologies :** PHP 8 · CodeIgniter 4 (MVC) · MariaDB · SQL/PSM · Bootstrap 5 · JavaScript
 
-<!-- Captures d'écran : déposer les images dans docs/ puis décommenter
-![Galerie des œuvres](docs/galerie.png)
-![Back office administrateur](docs/admin.png)
--->
+## Aperçu
+
+| Galerie des œuvres | Fiche d'une œuvre |
+|---|---|
+| ![Galerie des œuvres](docs/captures/galerie.jpg) | ![Fiche d'une œuvre](docs/captures/fiche_oeuvre.jpg) |
+| **Gestion des comptes (administrateur)** | **Tickets des visiteurs (organisateur)** |
+| ![Gestion des comptes](docs/captures/admin_comptes.jpg) | ![Tickets des visiteurs](docs/captures/organisateur_tickets.jpg) |
+
+*Captures réalisées en local avec les données de démonstration.*
 
 ---
 
@@ -16,6 +21,7 @@ Projet individuel réalisé en **Licence 3 Informatique** à l'Université de Br
 
 ### Front office (visiteurs)
 - Galerie des œuvres et fiche détaillée de chaque œuvre, accessible via un code aléatoire de 12 caractères (redirection vers la galerie si le code est absent).
+- QR codes imprimables : chaque œuvre possède un QR code (`docs/oeuvres_qrcodes.pdf`) qui ouvre sa fiche. Les codes pointent vers le serveur de l'université, accessible uniquement depuis son réseau ; en local, la même fiche s'ouvre avec `/oeuvre/<code>`.
 - Actualités de l'exposition.
 - Livre d'or : un visiteur laisse un commentaire grâce au matricule et au mot de passe de son ticket (délai de 3 heures, un seul commentaire par ticket).
 
@@ -107,7 +113,9 @@ ci/
 database/
 └── qriosity.sql       structure, fonctions, procédures, triggers, vue et données de démo
 docs/
+├── captures/                captures d'écran de l'application
 ├── diagramme_UML_BDD.uxf    diagramme UML de la base (UMLet)
+├── oeuvres_qrcodes.pdf      QR codes imprimables des œuvres
 └── schema_relationnel.mwb   schéma relationnel (MySQL Workbench)
 ```
 
